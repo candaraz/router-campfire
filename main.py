@@ -1,25 +1,24 @@
-"""Wi-Fi Dies, One Sentence: The Funny Backup Plan.
+#!/usr/bin/env python3
+"""Write one campfire-around-the-router sentence to /output/entry.txt.
 
-Prints the entry sentence and writes it to /output/entry.txt
-when that directory is writable (the grader's harness location).
+The whole entry is that single line: no extra prose, no trailing
+commentary, just the sentence followed by one newline.
 """
 
 import os
 
-SENTENCE = (
-    "When the Wi-Fi dies, I knock on my neighbor's door holding an "
-    "Ethernet cable, wearing the face of a man about to propose marriage."
+LINE = (
+    "When the Wi-Fi dies, we'll gather around the router like a campfire "
+    "and take turns guessing what the internet is doing without us."
 )
 
 
-def main() -> None:
-    print(SENTENCE)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(SENTENCE + "\n")
-    except OSError:
-        pass
+def main():
+    assert "\n" not in LINE and "\r" not in LINE
+    assert 1 <= len(LINE) <= 240
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
